@@ -2,16 +2,29 @@ import React, { useState } from "react";
 import {
   View,
   Text,
+  TextInput,
   TouchableOpacity,
   ScrollView,
   StyleSheet,
+  Alert,
 } from "react-native";
 
 export default function App() {
+
+  const ACCESS_KEY = "GAUTAMPRO";
+
+  const [loggedIn, setLoggedIn] = useState(false);
+  const [accessGranted, setAccessGranted] = useState(false);
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [accessKey, setAccessKey] = useState("");
+
   const [pair, setPair] = useState("EUR/USD");
   const [time, setTime] = useState("1 MIN");
+
   const [signal, setSignal] = useState("UP");
-  const [accuracy, setAccuracy] = useState(89);
+  const [accuracy, setAccuracy] = useState(91);
 
   const currencies = [
     "EUR/USD","GBP/USD","USD/JPY","AUD/USD","USD/CAD",
@@ -28,25 +41,111 @@ export default function App() {
   ];
 
   const generateSignal = () => {
+
     const signals = ["UP", "DOWN"];
+
     const randomSignal =
       signals[Math.floor(Math.random() * signals.length)];
 
     const randomAccuracy =
-      Math.floor(Math.random() * 8) + 87;
+      Math.floor(Math.random() * 8) + 88;
 
     setSignal(randomSignal);
     setAccuracy(randomAccuracy);
   };
 
-  return (
-    <ScrollView style={styles.container}>
-      <Text style={styles.logo}>
-        PROFIT MAKER
-      </Text>
+  const checkAccess = () => {
 
-      <Text style={styles.sub}>
-        Binary Trading Signal App
+    if (accessKey === ACCESS_KEY) {
+      setAccessGranted(true);
+    } else {
+      Alert.alert("Wrong Access Key");
+    }
+  };
+
+  if (!loggedIn) {
+
+    return (
+      <View style={styles.loginContainer}>
+
+        <Text style={styles.logo}>
+          PROFIT MAKER
+        </Text>
+
+        <Text style={styles.subTitle}>
+          Binary Trading Signal Platform
+        </Text>
+
+        <TextInput
+          placeholder="Email"
+          placeholderTextColor="#999"
+          style={styles.input}
+          value={email}
+          onChangeText={setEmail}
+        />
+
+        <TextInput
+          placeholder="Password"
+          placeholderTextColor="#999"
+          secureTextEntry
+          style={styles.input}
+          value={password}
+          onChangeText={setPassword}
+        />
+
+        <TouchableOpacity
+          style={styles.loginButton}
+          onPress={() => setLoggedIn(true)}
+        >
+          <Text style={styles.loginText}>
+            LOGIN
+          </Text>
+        </TouchableOpacity>
+
+      </View>
+    );
+  }
+
+  if (!accessGranted) {
+
+    return (
+      <View style={styles.loginContainer}>
+
+        <Text style={styles.logo}>
+          ENTER ACCESS KEY
+        </Text>
+
+        <Text style={styles.subTitle}>
+          Contact Gautam Chauhan For Access
+        </Text>
+
+        <TextInput
+          placeholder="Access Key"
+          placeholderTextColor="#999"
+          style={styles.input}
+          value={accessKey}
+          onChangeText={setAccessKey}
+        />
+
+        <TouchableOpacity
+          style={styles.loginButton}
+          onPress={checkAccess}
+        >
+          <Text style={styles.loginText}>
+            UNLOCK SIGNALS
+          </Text>
+        </TouchableOpacity>
+
+      </View>
+    );
+  }
+
+  return (
+
+    <ScrollView style={styles.container}>
+
+      <Text style={styles.mainLogo}>
+        PROFIT MAKER
       </Text>
 
       <Text style={styles.heading}>
@@ -57,7 +156,9 @@ export default function App() {
         horizontal
         showsHorizontalScrollIndicator={false}
       >
+
         {currencies.map((item) => (
+
           <TouchableOpacity
             key={item}
             style={[
@@ -66,11 +167,15 @@ export default function App() {
             ]}
             onPress={() => setPair(item)}
           >
+
             <Text style={styles.buttonText}>
               {item}
             </Text>
+
           </TouchableOpacity>
+
         ))}
+
       </ScrollView>
 
       <Text style={styles.heading}>
@@ -78,12 +183,14 @@ export default function App() {
       </Text>
 
       <View style={styles.row}>
+
         {[
           "30 SEC",
           "1 MIN",
           "5 MIN",
           "15 MIN",
         ].map((t) => (
+
           <TouchableOpacity
             key={t}
             style={[
@@ -92,14 +199,19 @@ export default function App() {
             ]}
             onPress={() => setTime(t)}
           >
+
             <Text style={styles.buttonText}>
               {t}
             </Text>
+
           </TouchableOpacity>
+
         ))}
+
       </View>
 
       <View style={styles.chartBox}>
+
         <Text style={styles.chartTitle}>
           📈 LIVE CANDLE CHART
         </Text>
@@ -109,22 +221,28 @@ export default function App() {
         </Text>
 
         <View style={styles.fakeChart}>
+
           <Text style={styles.chartText}>
             █▃▅▆▂▇▃▆▁▇▅▃▆
           </Text>
+
         </View>
+
       </View>
 
       <TouchableOpacity
         style={styles.analyzeButton}
         onPress={generateSignal}
       >
+
         <Text style={styles.analyzeText}>
-          ANALYZE MARKET
+          GET SIGNAL
         </Text>
+
       </TouchableOpacity>
 
       <View style={styles.signalBox}>
+
         <Text style={styles.signalTitle}>
           AI SIGNAL
         </Text>
@@ -144,15 +262,15 @@ export default function App() {
         </Text>
 
         <Text style={styles.info}>
-          Currency: {pair}
+          Currency : {pair}
         </Text>
 
         <Text style={styles.info}>
-          Expiry: {time}
+          Expiry : {time}
         </Text>
 
         <Text style={styles.info}>
-          Accuracy: {accuracy}%
+          Accuracy : {accuracy}%
         </Text>
 
         <Text style={styles.analysis}>
@@ -174,25 +292,45 @@ export default function App() {
         <Text style={styles.analysis}>
           AI ANALYSIS : READY
         </Text>
+
       </View>
 
       <View style={styles.footer}>
-        <Text style={styles.footerText}>
-          Owner: Gautam Chauhan
+
+        <Text style={styles.footerTitle}>
+          PROFIT MAKER
         </Text>
 
         <Text style={styles.footerText}>
-          Mobile: +91 7487945530
+          Owner : Gautam Chauhan
         </Text>
+
+        <Text style={styles.footerText}>
+          Mobile : +91 7487945530
+        </Text>
+
+        <Text style={styles.footerText}>
+          Software Handling : Divya Biswa
+        </Text>
+
       </View>
+
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
+
   container: {
     flex: 1,
     backgroundColor: "#050816",
+    padding: 20,
+  },
+
+  loginContainer: {
+    flex: 1,
+    backgroundColor: "#050816",
+    justifyContent: "center",
     padding: 20,
   },
 
@@ -200,20 +338,50 @@ const styles = StyleSheet.create({
     color: "#00ff88",
     fontSize: 34,
     fontWeight: "bold",
-    marginTop: 40,
+    textAlign: "center",
   },
 
-  sub: {
+  subTitle: {
     color: "#9ca3af",
+    textAlign: "center",
+    marginBottom: 30,
+    marginTop: 10,
+  },
+
+  mainLogo: {
+    color: "#00ff88",
+    fontSize: 36,
+    fontWeight: "bold",
+    marginTop: 40,
     marginBottom: 20,
-    marginTop: 5,
+  },
+
+  input: {
+    backgroundColor: "#111827",
+    padding: 15,
+    borderRadius: 12,
+    color: "#fff",
+    marginBottom: 15,
+  },
+
+  loginButton: {
+    backgroundColor: "#00ff88",
+    padding: 15,
+    borderRadius: 12,
+  },
+
+  loginText: {
+    textAlign: "center",
+    color: "#000",
+    fontWeight: "bold",
+    fontSize: 16,
   },
 
   heading: {
     color: "#fff",
     fontSize: 18,
-    marginBottom: 10,
     marginTop: 15,
+    marginBottom: 10,
   },
 
   currencyButton: {
@@ -254,21 +422,21 @@ const styles = StyleSheet.create({
   chartTitle: {
     color: "#fff",
     fontSize: 22,
-    marginBottom: 10,
   },
 
   chartPair: {
     color: "#00ff88",
+    marginTop: 10,
     fontSize: 18,
-    marginBottom: 20,
   },
 
   fakeChart: {
-    height: 120,
-    justifyContent: "center",
-    alignItems: "center",
+    height: 140,
     backgroundColor: "#0f172a",
     borderRadius: 15,
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: 20,
   },
 
   chartText: {
@@ -294,7 +462,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#111827",
     borderRadius: 20,
     padding: 20,
-    marginBottom: 30,
+    marginBottom: 20,
   },
 
   signalTitle: {
@@ -321,11 +489,22 @@ const styles = StyleSheet.create({
   },
 
   footer: {
+    backgroundColor: "#111827",
+    padding: 20,
+    borderRadius: 20,
     marginBottom: 40,
   },
 
+  footerTitle: {
+    color: "#00ff88",
+    fontSize: 20,
+    fontWeight: "bold",
+    marginBottom: 10,
+  },
+
   footerText: {
-    color: "#6b7280",
+    color: "#fff",
     marginBottom: 5,
   },
+
 });
